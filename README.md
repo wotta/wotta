@@ -13,12 +13,29 @@ These days I'm an interim Product Owner (PSPO I) at [Kaartje2go](https://www.kaa
 
 Claude Code is my daily driver, for product work as much as for code. I connected it to the tools my team already uses (issue tracker, chat, docs, meeting notes, logs and GitHub), so it works with the same context I have.
 
-- **From conversation to ticket:** a chat thread or meeting notes go in, a ticket that follows our story template comes out. I wrote that template down as a skill, so others can use it too.
+- **From conversation to ticket:** a chat thread or meeting notes go in, a ticket that follows our story template comes out (see below for how).
 - **Feasibility before refinement:** before a ticket hits refinement, I check it against the real codebase. Does this already exist? What breaks if we change it?
 - **Alert triage:** when an alert fires, the agent follows it from logs to code and tells me if I need to act or if it can wait.
 - **Reviews against acceptance criteria:** a pull request gets checked against what the ticket asked for, not only against the code style.
 - **Code intelligence:** a call-graph index of a large codebase, so the agent runs an impact analysis before it edits anything.
 - **Memory over repeating myself:** conventions, preferences and lessons learned are stored once, so every session starts with them.
+
+#### ✍️ Shaping what it writes
+
+Default AI output is long, polite and vague. I use skills and memories to make it write like I want it to.
+
+**Everyday writing**
+- **A global voice:** one instruction file for every project. Lead with the answer, keep it short, have an opinion, no "Great question!" and no hedging.
+- **Simplified Technical English:** replies follow [ASD-STE100](https://www.asd-ste100.org) for about 80–85%. Short sentences, active voice, one instruction per sentence. Not 100%, because clarity is the goal and the standard is only the means.
+- **Language rules:** I can write in Dutch and still get English back. Messages I need to send go straight to my clipboard, ready to paste.
+
+**Ticket writing**
+- **A skill for the template:** every ticket gets an INVEST check before a word is written. Ten or more acceptance criteria means it is more than one ticket.
+- **Brevity targets:** context in 1–2 bullets, the why in one sentence, 3–4 acceptance criteria. No estimates in the description, I set those myself.
+- **One language per ticket:** headings stay English, content is fully Dutch or fully English. Dutch acceptance criteria read as natural Dutch, not as a translated Given/When/Then.
+- **Hands off after creation:** the agent creates a ticket once. Corrections happen in chat, and I update the ticket myself.
+
+**The feedback loop:** every time I correct the output, the correction becomes a memory with the reason behind it. Research tickets start with "Investigate", customer-reported defects are bugs, links are full URLs. I don't correct the same thing twice.
 
 In the evenings, I build my side projects the same way.
 
